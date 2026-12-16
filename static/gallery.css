@@ -151,6 +151,44 @@ img, video { display: block; }
 .room--current-flows .links a { color: #eef7f5; text-decoration-color: rgba(120, 210, 195, .5); }
 
 
+.setup { margin-top: 18px; font-size: 13px; }
+.setup summary { display: inline-block; cursor: pointer; list-style: none; text-decoration: underline;
+  text-decoration-color: rgba(236, 232, 224, .35); text-underline-offset: 4px; color: #f4f1ea; }
+.setup summary::-webkit-details-marker { display: none; }
+.setup summary::after { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 0 3px 10px;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); }
+.setup[open] summary::after { transform: rotate(-135deg); margin-bottom: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .setup { interpolate-size: allow-keywords; }
+  .setup summary::after { transition: transform .32s cubic-bezier(.2, .7, .2, 1), margin .32s cubic-bezier(.2, .7, .2, 1); }
+  .setup::details-content { block-size: 0; overflow-y: clip; opacity: 0; translate: 0 -4px;
+    transition: block-size .32s cubic-bezier(.2, .7, .2, 1), opacity .32s cubic-bezier(.2, .7, .2, 1),
+      translate .32s cubic-bezier(.2, .7, .2, 1), content-visibility .32s allow-discrete; }
+  .setup[open]::details-content { block-size: auto; opacity: 1; translate: 0 0; }
+}
+.setup p { max-width: 58ch; margin-top: 10px; color: rgba(236, 232, 224, .72); }
+
+.setup-body { display: flow-root; }
+.setup p a { color: #f4f1ea; text-decoration-color: rgba(236, 232, 224, .35); text-underline-offset: 4px; overflow-wrap: anywhere; }
+summary:focus-visible { outline: 1px solid rgba(236, 232, 224, .6); outline-offset: 4px; }
+
+
+.egg { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; flex-direction: column;
+  align-items: center; gap: 10px; }
+.egg summary { display: block; width: 14px; height: 14px; list-style: none; cursor: default; opacity: .28;
+  -webkit-tap-highlight-color: transparent; }
+.egg summary::-webkit-details-marker { display: none; }
+.egg-m { display: block; width: 100%; height: 100%; fill: none; stroke: rgba(236, 232, 224, .78); stroke-width: 1.6;
+  stroke-linejoin: round; stroke-linecap: round; }
+.egg[open] summary { opacity: .9; }
+.egg[open] .egg-m { stroke: #ff2fd1; }
+.egg p { font-size: 12px; }
+.egg p a { color: #f4f1ea; text-decoration-color: rgba(236, 232, 224, .35); text-underline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) { .egg[open] p { animation: egg-in 1.4s cubic-bezier(.2, .7, .2, 1) both; } }
+@keyframes egg-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+
 .plaque { max-width: 36rem; min-height: var(--plaque-h); }
 .plaque h3 a { color: inherit; text-decoration: none; }
 .plaque h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
