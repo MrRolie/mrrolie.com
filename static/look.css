@@ -308,6 +308,8 @@ body { margin: 0; background: var(--page); }
 }
 .p-st { --span: 7; --fig: 420px; }
 .p-mb { --span: 5; --fig: 420px; }
+
+.p-pa { --span: 12; --fig: 456px; }
 .p-va { --span: 5; --fig: 270px; }
 .p-lm { --span: 3; --fig: 270px; }
 .p-sb { --span: 4; --fig: 270px; }
@@ -477,6 +479,7 @@ body { margin: 0; background: var(--page); }
   .cells { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .card { --span: 3; --fig: 250px; }
   .p-st { --span: 6; --fig: 380px; }
+  .p-pa { --span: 6; --fig: 380px; }
   .p-ps { --span: 6; --fig: 380px; }
   .p-cf { --span: 6; --fig: 380px; }
   .p-db { --span: 6; --fig: 180px; }
@@ -505,7 +508,7 @@ body { margin: 0; background: var(--page); }
   .card { grid-column: 1 / -1; --fig: 0px; }
   .plate { aspect-ratio: 4 / 3; min-height: 0; }
   .p-st .plate, .p-cf .plate, .p-va .plate, .p-sb .plate, .p-hd .plate, .p-bv .plate { aspect-ratio: 16 / 10; }
-  .p-cd .plate, .p-tc .plate, .p-wl .plate { aspect-ratio: 16 / 10; }
+  .p-cd .plate, .p-tc .plate, .p-wl .plate, .p-pa .plate { aspect-ratio: 16 / 10; }
   .plate--motif { aspect-ratio: 3 / 1 !important; padding: 16px 18px 0; }
   .p-pm .motif, .p-db .motif { margin-bottom: 16px; }
   .live { width: 88px; right: 12px; bottom: 12px; }
